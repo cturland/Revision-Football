@@ -1,0 +1,343 @@
+:root {
+  --ink: #172033;
+  --paper: #f7f5ea;
+  --panel: #ffffff;
+  --chalk: #f3f7f0;
+  --green-dark: #236b3d;
+  --green-light: #2f8b4d;
+  --line: rgba(255, 255, 255, 0.9);
+  --accent: #e8c547;
+  --accent-strong: #d94f30;
+  --border: #26364f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(rgba(23, 32, 51, 0.78), rgba(23, 32, 51, 0.78)),
+    repeating-linear-gradient(0deg, #2c3d59 0 2px, #26364f 2px 44px);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  color: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 3px 0 var(--border);
+}
+
+button:hover {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: 0 3px 0 var(--border);
+}
+
+input {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 0.65rem;
+  background: var(--chalk);
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.game-header {
+  margin-bottom: 20px;
+  color: var(--paper);
+  text-align: center;
+}
+
+.game-header h1 {
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+  font-size: clamp(2.3rem, 6vw, 4.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 #101727;
+}
+
+.game-header p {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.setup-panel,
+.score-panel,
+.pitch-panel,
+.question-panel,
+.log-panel {
+  border: 3px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--panel);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.22);
+}
+
+.setup-panel {
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.primary-button {
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+.load-status {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.error-message {
+  min-height: 1.4em;
+  margin-bottom: 12px;
+  color: #b42318;
+  font-weight: 700;
+}
+
+.secondary-button {
+  background: #d8e7ff;
+}
+
+.match-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.scoreboard {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.scoreboard div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  background: #101727;
+  color: var(--paper);
+}
+
+.scoreboard strong {
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.status-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.status-stack p {
+  margin: 0;
+  border-left: 5px solid var(--accent-strong);
+  padding: 8px 10px;
+  background: var(--chalk);
+}
+
+.pitch-panel h2 {
+  margin-bottom: 12px;
+}
+
+/* The pitch markings are simple CSS shapes layered on top of striped grass. */
+.pitch {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border: 5px solid var(--line);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--green-dark) 0 10%,
+      var(--green-light) 10% 20%
+    );
+}
+
+.halfway-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.centre-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.penalty-box {
+  position: absolute;
+  top: 26%;
+  width: 18%;
+  height: 48%;
+  border: 4px solid var(--line);
+}
+
+.penalty-left {
+  left: -4px;
+  border-left: 0;
+}
+
+.penalty-right {
+  right: -4px;
+  border-right: 0;
+}
+
+.goal {
+  position: absolute;
+  top: 40%;
+  width: 24px;
+  height: 20%;
+  border: 4px solid var(--line);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.goal-left {
+  left: -5px;
+  border-left: 0;
+}
+
+.goal-right {
+  right: -5px;
+  border-right: 0;
+}
+
+.ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #111111;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #ffffff 0 28%, transparent 29%),
+    radial-gradient(circle at 65% 65%, #111111 0 18%, transparent 19%),
+    #f7f7f7;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.question-panel {
+  margin-bottom: 20px;
+}
+
+.question-display {
+  min-height: 90px;
+  margin-bottom: 16px;
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  background: var(--chalk);
+  font-size: 1.15rem;
+}
+
+.answer-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-log {
+  min-height: 130px;
+  max-height: 230px;
+  overflow-y: auto;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  background: #101727;
+  color: var(--paper);
+}
+
+.game-log p {
+  margin: 0 0 0.65rem;
+}
+
+@media (max-width: 880px) {
+  .form-grid,
+  .match-layout,
+  .answer-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pitch {
+    min-height: 320px;
+  }
+
+  .section-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

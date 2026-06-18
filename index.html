@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision Football</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="game-header">
+      <h1>Revision Football</h1>
+      <p>Arcade classroom revision on a football pitch.</p>
+    </header>
+
+    <section class="setup-panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Match Setup</h2>
+
+      <div class="form-grid">
+        <label>
+          Player 1 name
+          <input id="player-one-name" type="text" placeholder="Player 1">
+        </label>
+
+        <label>
+          Player 2 name
+          <input id="player-two-name" type="text" placeholder="Player 2">
+        </label>
+
+        <label>
+          Question limit
+          <input id="question-limit" type="number" min="1" max="50" value="10">
+        </label>
+
+        <label>
+          Upload questions CSV
+          <input id="csv-upload" type="file" accept=".csv,text/csv">
+        </label>
+      </div>
+
+      <p id="questions-loaded" class="load-status">Questions loaded: 0</p>
+      <p id="setup-error" class="error-message" role="alert"></p>
+      <button id="start-game" class="primary-button" type="button">Start Game</button>
+    </section>
+
+    <section class="match-layout" aria-label="Game area">
+      <aside class="score-panel">
+        <h2>Scoreboard</h2>
+        <div class="scoreboard">
+          <div>
+            <span id="player-one-label">Player 1</span>
+            <strong id="player-one-score">0</strong>
+          </div>
+          <div>
+            <span id="player-two-label">Player 2</span>
+            <strong id="player-two-score">0</strong>
+          </div>
+        </div>
+
+        <div class="status-stack">
+          <p><strong>Turn:</strong> <span id="turn-display">Waiting to start</span></p>
+          <p><strong>Ball position:</strong> <span id="position-display">Centre spot</span></p>
+          <p><strong>Shot chance:</strong> <span id="shot-chance-display">0%</span></p>
+        </div>
+      </aside>
+
+      <section class="pitch-panel">
+        <h2>Pitch</h2>
+        <div class="pitch" aria-label="Football pitch">
+          <div class="goal goal-left"></div>
+          <div class="goal goal-right"></div>
+          <div class="penalty-box penalty-left"></div>
+          <div class="penalty-box penalty-right"></div>
+          <div class="halfway-line"></div>
+          <div class="centre-circle"></div>
+          <div id="ball" class="ball" aria-label="Ball"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="question-panel" aria-labelledby="question-title">
+      <h2 id="question-title">Question</h2>
+      <div id="question-display" class="question-display">
+        Start the game to load a revision question.
+      </div>
+
+      <div class="answer-row">
+        <label>
+          Answer
+          <input id="answer-input" type="text" placeholder="Type your answer here">
+        </label>
+        <button id="submit-answer" type="button">Submit Answer</button>
+        <button id="move-forward" type="button">Move Forward</button>
+        <button id="shoot" type="button">Shoot</button>
+      </div>
+    </section>
+
+    <section class="log-panel" aria-labelledby="log-title">
+      <div class="section-heading-row">
+        <h2 id="log-title">Game Log</h2>
+        <button id="reset-game" class="secondary-button" type="button">Reset Game</button>
+      </div>
+      <div id="game-log" class="game-log" aria-live="polite">
+        <p>Game events will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
